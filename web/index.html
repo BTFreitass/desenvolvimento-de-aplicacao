@@ -2,62 +2,105 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8" />
-    <title>Formulário de Login e Registro com HTML5 e CSS3</title> [cite: 479]
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> [cite: 481]
-    <link rel="stylesheet" type="text/css" href="estilo.css" /> [cite: 483]
-</head>
+    <title>Formulário de Login e Registro com HTML5 e CSS3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="estilo.css" />
+
+    <script>
+        // Verificar se o navegador suporta localStorage
+        if (typeof(Storage) !== "undefined") {
+            if (localStorage.getItem("manterLogado") === "true") {
+                window.location.href = "dashboard.html"; 
+            }
+        } else {
+            console.warn("Sem suporte a localStorage.");
+        }   
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const formLogin = document.forms["formLogin"];
+            formLogin.addEventListener("submit", function(event) {
+                // event.preventDefault(); // Remova o comentário para testar sem recarregar
+                
+                const manterLogado = document.getElementById("manterlogado").checked;
+                if (manterLogado) {
+                    localStorage.setItem("manterLogado", "true");
+                } else {
+                    localStorage.removeItem("manterLogado");
+                }
+            });
+        });
+    </script>
+
+    </head>
 <body>
     <div class="container">
-        <a class="links" id="paracadastro"></a> [cite: 491]
-        <a class="links" id="paralogin"></a> [cite: 492]
-
-        <div class="content"> [cite: 507]
-            <div id="login"> [cite: 509]
-                <form method="post" action=""> [cite: 510]
-                    <h1>Login</h1> [cite: 511]
+        <a class="links" id="paracadastro"></a>
+        <a class="links" id="paralogin"></a>
+        
+        <div class="content">
+            <div id="login">
+                <form name="formLogin" method="post" action="">
+                    <h1>Login</h1>
                     <p>
-                        <label for="nome_login">Seu e-mail</label> [cite: 513]
-                        <input id="nome_login" name="nome_login" required="required" type="text" placeholder="ex. contato@projecaoceilandia.com"/> [cite: 514]
+                        <label for="email_login">Seu e-mail</label>
+                        <input id="email_login" name="email_login" type="email" placeholder="ex. contato@projecaoceilandia.com" 
+                            required="required"
+                            oninvalid="this.setCustomValidity('Por favor, preencha seu e-mail de login.')"
+                            oninput="this.setCustomValidity('')" />
                     </p>
                     <p>
-                        <label for="email_login">Sua senha</label> [cite: 533]
-                        <input id="email_login" name="email_login" required="required" type="password" placeholder="ex. senha" /> [cite: 535]
+                        <label for="senha_login">Sua senha</label>
+                        <input id="senha_login" name="senha_login" type="password" placeholder="ex. senha" minlength="8" 
+                            required="required"
+                            oninvalid="this.setCustomValidity(this.validity.valueMissing ? 'Digite sua senha para entrar.' : 'A senha deve ter no mínimo 8 caracteres.')"
+                            oninput="this.setCustomValidity('')" />
                     </p>
                     <p>
-                        <input type="checkbox" name="manterlogado" id="manterlogado" value="" /> [cite: 538]
-                        <label for="manterlogado">Manter-me logado</label> [cite: 539]
+                        <input type="checkbox" name="manterlogado" id="manterlogado" value="" />
+                        <label for="manterlogado">Manter-me logado</label>
                     </p>
                     <p>
-                        <input type="submit" value="Logar" /> [cite: 542]
+                        <input type="submit" value="Logar" />
                     </p>
                     <p class="link">
                         Ainda não tem conta?
-                        <a href="#paracadastro">Cadastre-se</a> [cite: 550, 552]
+                        <a href="#paracadastro">Cadastre-se</a>
                     </p>
                 </form>
             </div>
 
-            <div id="cadastro"> [cite: 574]
-                <form method="post" action=""> [cite: 575]
-                    <h1>Cadastro</h1> [cite: 576]
+            <div id="cadastro">
+                <form name="formCadastro" method="post" action="">
+                    <h1>Cadastro</h1>
                     <p>
-                        <label for="nome_cad">Seu nome</label> [cite: 578]
-                        <input id="nome_cad" name="nome_cad" required="required" type="text" placeholder="nome" /> [cite: 580]
+                        <label for="nome_cad">Seu nome</label>
+                        <input id="nome_cad" name="nome_cad" type="text" placeholder="nome" 
+                            required="required" 
+                            oninvalid="this.setCustomValidity('O campo Nome é obrigatório.')"
+                            oninput="this.setCustomValidity('')" />
                     </p>
                     <p>
-                        <label for="email_cad">Seu e-mail</label> [cite: 599]
-                        <input id="email_cad" name="email_cad" required="required" type="email" placeholder="contato@projecaoceilandia.com"/> [cite: 601]
+                        <label for="email_cad">Seu e-mail</label>
+                        <input id="email_cad" name="email_cad" type="email" placeholder="contato@projecaoceilandia.com" 
+                            required="required"
+                            oninvalid="this.setCustomValidity('O campo E-mail é obrigatório.')"
+                            oninput="this.setCustomValidity('')" />
                     </p>
                     <p>
-                        <label for="senha_cad">Sua senha</label> [cite: 603]
-                        <input id="senha_cad" name="senha_cad" required="required" type="password" placeholder="ex. 1234"/> [cite: 604]
+                        <label for="senha_cad">Sua senha</label>
+                        <input id="senha_cad" name="senha_cad" type="password" placeholder="ex. 1234" minlength="8" 
+                            required="required"
+                            oninvalid="this.setCustomValidity(this.validity.valueMissing ? 'Crie uma senha.' : 'Sua senha está muito curta (mínimo de 8 caracteres).')"
+                            oninput="this.setCustomValidity('')" />
                     </p>
                     <p>
-                        <input type="submit" value="Cadastrar"/> [cite: 607]
+                        <input type="submit" value="Cadastrar"/>
                     </p>
                     <p class="link">
                         Já tem conta?
-                        <a href="#paralogin">Ir para Login</a> [cite: 612, 613]
+                        <a href="#paralogin">Ir para Login</a>
                     </p>
                 </form>
             </div>
