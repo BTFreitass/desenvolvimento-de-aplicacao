@@ -1,0 +1,121 @@
+/* Reset e estilos básicos */
+*, *:before, *:after { [cite: 209]
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif; [cite: 211, 212, 213]
+}
+
+a { text-decoration: none; } [cite: 215, 216]
+
+a.links { display: none; } [cite: 218, 219]
+
+.content { [cite: 226]
+    width: 500px;
+    min-height: 560px;
+    margin: 0px auto;
+    position: relative; [cite: 227, 228, 229]
+}
+
+h1 { [cite: 233]
+    font-size: 48px;
+    color: #066a75;
+    padding: 2px 0 10px 0;
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 30px; [cite: 234, 235, 238, 239, 240]
+}
+
+/* Barra decorativa abaixo do H1 */
+h1:after { [cite: 248]
+    content: '';
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: 10px;
+    background: linear-gradient(left, rgba(147,184,189,0) 0%, rgba(147,184,189,0.8) 20%, rgba(147,184,189,1) 53%, rgba(147,184,189,0.8) 79%, rgba(147,184,189,0) 100%); [cite: 250, 252, 254, 256, 266]
+}
+
+p { margin-bottom: 15px; } [cite: 273, 275]
+
+label { [cite: 281]
+    color: #405c60;
+    position: relative; [cite: 282, 283]
+}
+
+/* Inputs */
+input:not([type="checkbox"]) { [cite: 304]
+    width: 95%;
+    margin-top: 4px;
+    padding: 10px;
+    border: 1px solid #b2b2b2;
+    border-radius: 3px; [cite: 306, 307, 308, 309, 311]
+}
+
+input[type="submit"] { [cite: 317]
+    width: 100% !important;
+    cursor: pointer;
+    background: rgb(61, 157, 179);
+    padding: 8px 5px;
+    color: #fff;
+    font-size: 20px;
+    border-radius: 5px; [cite: 319, 320, 321, 322, 323, 326]
+}
+
+input[type="submit"]:hover { background: #4ab3c6; } [cite: 332, 334]
+
+/* Links de alternância */
+.link { [cite: 342]
+    position: absolute;
+    background: #e1eaeb;
+    color: #7f7c7c;
+    left: 0px;
+    width: 440px;
+    padding: 17px 30px 20px 30px;
+    text-align: right;
+    border-top: 1px solid #dbe5e8;
+    border-radius: 0 0 5px 5px; [cite: 343, 344, 348, 349, 350, 351, 352]
+}
+
+/* Lógica de Troca com :target e Animações */
+#cadastro, #login { [cite: 375, 376]
+    position: absolute;
+    top: 0px;
+    width: 88%;
+    padding: 18px 6% 60px 6%;
+    background: #f7f7f7;
+    border: 1px solid rgba(147, 184, 189,0.8);
+    border-radius: 5px;
+    animation-duration: 0.5s;
+    animation-fill-mode: both; [cite: 377, 380, 382, 383, 385, 389, 391]
+}
+
+#cadastro { z-index: 1; opacity: 0; }
+
+/* Quando clicar em 'Ir para Cadastro' */
+#paracadastro:target ~ .content #cadastro {
+    z-index: 2;
+    animation-name: fadeInLeft; [cite: 404, 407, 408]
+}
+
+/* Quando clicar em 'Ir para Login' */
+#paralogin:target ~ .content #login {
+    z-index: 2;
+    animation-name: fadeInLeft; [cite: 405, 408]
+}
+
+/* Efeito de saída */
+#paracadastro:target ~ .content #login,
+#paralogin:target ~ .content #cadastro {
+    animation-name: fadeOutLeft; [cite: 411, 412, 415]
+}
+
+/* Keyframes de animação */
+@keyframes fadeInLeft {
+    0% { opacity: 0; transform: translateX(-20px); }
+    100% { opacity: 1; transform: translateX(0); } [cite: 436, 437, 438, 440, 441, 442]
+}
+
+@keyframes fadeOutLeft {
+    0% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(-20px); } [cite: 463, 465, 466, 467, 468, 469]
+}

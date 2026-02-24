@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Formulário de Login e Registro com HTML5 e CSS3</title> [cite: 479]
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> [cite: 481]
+    <link rel="stylesheet" type="text/css" href="estilo.css" /> [cite: 483]
+</head>
+<body>
+    <div class="container">
+        <a class="links" id="paracadastro"></a> [cite: 491]
+        <a class="links" id="paralogin"></a> [cite: 492]
+
+        <div class="content"> [cite: 507]
+            <div id="login"> [cite: 509]
+                <form method="post" action=""> [cite: 510]
+                    <h1>Login</h1> [cite: 511]
+                    <p>
+                        <label for="nome_login">Seu e-mail</label> [cite: 513]
+                        <input id="nome_login" name="nome_login" required="required" type="text" placeholder="ex. contato@projecaoceilandia.com"/> [cite: 514]
+                    </p>
+                    <p>
+                        <label for="email_login">Sua senha</label> [cite: 533]
+                        <input id="email_login" name="email_login" required="required" type="password" placeholder="ex. senha" /> [cite: 535]
+                    </p>
+                    <p>
+                        <input type="checkbox" name="manterlogado" id="manterlogado" value="" /> [cite: 538]
+                        <label for="manterlogado">Manter-me logado</label> [cite: 539]
+                    </p>
+                    <p>
+                        <input type="submit" value="Logar" /> [cite: 542]
+                    </p>
+                    <p class="link">
+                        Ainda não tem conta?
+                        <a href="#paracadastro">Cadastre-se</a> [cite: 550, 552]
+                    </p>
+                </form>
+            </div>
+
+            <div id="cadastro"> [cite: 574]
+                <form method="post" action=""> [cite: 575]
+                    <h1>Cadastro</h1> [cite: 576]
+                    <p>
+                        <label for="nome_cad">Seu nome</label> [cite: 578]
+                        <input id="nome_cad" name="nome_cad" required="required" type="text" placeholder="nome" /> [cite: 580]
+                    </p>
+                    <p>
+                        <label for="email_cad">Seu e-mail</label> [cite: 599]
+                        <input id="email_cad" name="email_cad" required="required" type="email" placeholder="contato@projecaoceilandia.com"/> [cite: 601]
+                    </p>
+                    <p>
+                        <label for="senha_cad">Sua senha</label> [cite: 603]
+                        <input id="senha_cad" name="senha_cad" required="required" type="password" placeholder="ex. 1234"/> [cite: 604]
+                    </p>
+                    <p>
+                        <input type="submit" value="Cadastrar"/> [cite: 607]
+                    </p>
+                    <p class="link">
+                        Já tem conta?
+                        <a href="#paralogin">Ir para Login</a> [cite: 612, 613]
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
